@@ -9,6 +9,11 @@ reprinting.
 | https://debt-game.github.io/flyer | A6 flyer (`brand/sources/generator/flyers.py`) | `flyer/index.html` |
 | https://debt-game.github.io/ | nothing yet | `index.html` |
 
+While the destination loads, the page shows only the game's logo: `logo.png`
+is a copy of the game's `assets/ui/logo/debt_logo_complet_vertical.png` at
+its native size (drawn × 2 or × 3, pixelated), `favicon.png` the 32-pixel
+symbol. Copy them again when the logo changes.
+
 To change where a code leads: edit the one `href` in the page (on github.com:
 open the file, pencil, change the link, Commit). GitHub Pages serves the new
 version within a minute or two.

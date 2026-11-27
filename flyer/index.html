@@ -4,21 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#130f1b">
 <title>DEBT · Divine Dues</title>
+<link rel="icon" href="/favicon.png">
 <style>
-  html, body { margin: 0; height: 100%; background: #130f1b; color: #f6ecd6; font: 18px/1.5 system-ui, sans-serif; }
-  main { min-height: 100%; display: grid; place-content: center; gap: 12px; padding: 24px; text-align: center; }
-  b { color: #e2a94d; letter-spacing: 2px; }
-  a { color: #0b0a0e; background: #e2a94d; border: 2px solid #0b0a0e; padding: 10px 18px; text-decoration: none; font-weight: 700; }
+  html, body { margin: 0; height: 100%; background: #130f1b; }
+  a { display: grid; place-items: center; min-height: 100%; }
+  img { width: 236px; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
+  @media (min-width: 600px) and (min-height: 600px) { img { width: 354px; } }
 </style>
 </head>
 <body>
-<main>
-  <b>DEBT · DIVINE DUES</b>
-  <span>Taking you there…</span>
-  <!-- WHERE THE FLYER'S QR CODE LEADS: change this one link, nothing else. -->
-  <a id="go" href="https://discord.gg/7rppnXxFf4">Continue</a>
-</main>
+<!-- WHERE THE FLYER'S QR CODE LEADS: change this one link, nothing else. -->
+<a id="go" href="https://discord.gg/7rppnXxFf4"><img src="/logo.png" width="118" height="135" alt="DEBT · Divine Dues"></a>
 <script>location.replace(document.getElementById('go').href);</script>
 </body>
 </html>

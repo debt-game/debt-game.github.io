@@ -67,14 +67,19 @@ minute or two.
 menu, since 2026-12-01): exported betas hold that address, so it never changes;
 the form behind it can. In French, like the game.
 
-- **No form yet** (`var FORM = '';` at the top of the page): the page shows the
-  six things a good report holds, the Discord button and where the game keeps
-  its files (`%APPDATA%\Godot\app_userdata\Debt`, `logs\godot.log`).
-- **A form** (Google Forms, Tally...): put its address in `var FORM = '...'`.
-  The Google Form is made by the Apps Script `brand/web/google-forms/bug_report_form.gs`
-  of the game's repository (its questions, its sheet of answers).
-  The page then sends the player straight to it (`location.replace`, so Back
-  returns to the game rather than here).
+- **The forms** (`var FORMS = {fr: '...', en: '...'}` at the top of the page):
+  the page sends the player straight to the form of the first language of
+  their browser that has one, else the English one, else the French
+  (`location.replace`, so Back returns to the game rather than here). French
+  since 2026-12-01; English once its address is in `en`.
+- **No form at all** (both empty): the page shows the six things a good report
+  holds, the Discord button and where the game keeps its files
+  (`%APPDATA%\Godot\app_userdata\Debt`, `logs\godot.log`).
+- The Google Forms are made by the Apps Scripts of the game's repository,
+  `brand/web/google-forms/bug_report_form.gs` (French) and `bug_report_form_en.gs`
+  (English, its answers in a tab of the French form's sheet). Their texts are
+  edited in Google Forms, live at once; a question changed in one is changed
+  in the other too.
 
 The logo, font and Discord mark are the flyer's, inlined the same way. The
 visit counts on GoatCounter as `/bug`, the Discord button as the event

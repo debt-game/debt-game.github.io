@@ -8,10 +8,23 @@
 <title>DEBT · Signaler un bug</title>
 <link rel="icon" href="/favicon.png">
 <script>
-// FORM: the bug report form. Empty, the page shows how to report on the Discord;
-// given an address, the page sends the player straight there (the button
-// "Signaler un bug" of the game's pause menu leads here, never to the form itself).
-var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdWg-n2sib6lGx57q5H1jS2CJNCOA22VMgUVP_04uvUV4SjYg/viewform';
+// FORMS: the bug report form in each language. The page sends the player
+// straight to the one of the first language of their browser that has one,
+// else to the English one (else the French): the button "Signaler un bug" of
+// the game's pause menu leads here, never to a form itself. None at all: the
+// page shows how to report on the Discord.
+var FORMS = {
+  fr: 'https://docs.google.com/forms/d/e/1FAIpQLSdWg-n2sib6lGx57q5H1jS2CJNCOA22VMgUVP_04uvUV4SjYg/viewform',
+  en: ''
+};
+var FORM = (function () {
+  var languages = navigator.languages || [navigator.language || ''];
+  for (var i = 0; i < languages.length; i++) {
+    var code = String(languages[i]).slice(0, 2).toLowerCase();
+    if (FORMS[code]) return FORMS[code];
+  }
+  return FORMS.en || FORMS.fr;
+})();
 if (FORM) location.replace(FORM);
 </script>
 <style>

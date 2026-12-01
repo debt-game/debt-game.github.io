@@ -71,7 +71,7 @@ the form behind it can. In French, like the game.
   the page sends the player straight to the form of the first language of
   their browser that has one, else the English one, else the French
   (`location.replace`, so Back returns to the game rather than here). French
-  since 2026-12-01; English once its address is in `en`.
+  and English since 2026-12-01.
 - **No form at all** (both empty): the page shows the six things a good report
   holds, the Discord button and where the game keeps its files
   (`%APPDATA%\Godot\app_userdata\Debt`, `logs\godot.log`).

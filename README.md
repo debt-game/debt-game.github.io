@@ -71,6 +71,8 @@ the form behind it can. In French, like the game.
   six things a good report holds, the Discord button and where the game keeps
   its files (`%APPDATA%\Godot\app_userdata\Debt`, `logs\godot.log`).
 - **A form** (Google Forms, Tally...): put its address in `var FORM = '...'`.
+  The Google Form is made by the Apps Script `brand/web/google-forms/bug_report_form.gs`
+  of the game's repository (its questions, its sheet of answers).
   The page then sends the player straight to it (`location.replace`, so Back
   returns to the game rather than here).
 

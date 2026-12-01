@@ -1,13 +1,13 @@
 # debt-game.github.io
 
-Redirect pages printed as QR codes. The QR code holds the address of a page
-here, never the destination itself, so the destination can change without
-reprinting.
+Pages printed as QR codes. The QR code holds the address of a page here,
+never the destination itself, so the links can change without reprinting
+(the flyer's code is printed: never change it, change the page).
 
-| Address | Printed on | Leads to (edit the `href` of `<a id="go">`) |
+| Address | Printed on | Page |
 | --- | --- | --- |
-| https://debt-game.fr/flyer | A6 flyer and T-shirts (`brand/sources/generator/flyers.py`, `tshirts.py`) | `flyer/index.html` |
-| https://debt-game.fr/ | nothing yet | `index.html` |
+| https://debt-game.fr/flyer | A6 flyer and T-shirts (`brand/sources/generator/flyers.py`, `tshirts.py`) | `flyer/index.html`: the logo and two buttons, Steam and Discord |
+| https://debt-game.fr/ | nothing yet | `index.html`: redirects to the Discord (edit the `href` of `<a id="go">`) |
 
 The old addresses (`https://debt-game.github.io/...`) still work: GitHub
 redirects them to the same path on debt-game.fr.
@@ -34,26 +34,42 @@ OVH's own A/AAAA entries (its hosting, `51.91.236.255` / `2001:41d0:301::29`)
 were removed. Never set the domain in GitHub before the zone points to
 GitHub: github.io starts redirecting to it at once.
 
-While the destination loads, the page shows only the game's logo, no text,
-embedded in the page itself (base64, so it shows at once): `logo.png`
-is a copy of the game's `assets/ui/logo/debt_logo_complet_vertical.png` at
-its native size (drawn × 2 or × 3, pixelated), `favicon.png` the 32-pixel
-symbol. Copy them again when the logo changes.
+## The flyer's page
 
-To change where a code leads: edit the one `href` in the page (on github.com:
-open the file, pencil, change the link, Commit). GitHub Pages serves the new
-version within a minute or two.
+`flyer/index.html` shows the game's logo and two buttons, one under the
+other:
+
+- **Steam** (`<a id="steam">`): no link yet, drawn greyed out, "SOON ON
+  STEAM". When the store page is live: give it `href="<store page>?utm_source=flyer"`,
+  delete `aria-disabled="true"` and make the words "WISHLIST ON STEAM".
+- **Discord** (`<a id="discord">`): the invite, "JOIN THE DISCORD".
+
+Everything is inside the page so it shows at once: the logo (base64 of
+`logo.png`, drawn × 2 or × 3, pixelated), the brand's pixel font Debt
+Monolithe (base64 of `brand/typography/DebtMonolithe-Regular.ttf`, at 30 px:
+each of its pixels 2 × 2), and the Steam and Discord marks (simple-icons
+15.16.1 paths). The words are in English, as on the flyer. The page was
+built by a script (logo, font and marks put in); small edits are made by
+hand.
+
+`logo.png` is a copy of the game's `assets/ui/logo/debt_logo_complet_vertical.png`
+at its native size, `favicon.png` the 32-pixel symbol. Copy them again (and
+the base64 in the pages) when the logo changes.
+
+To change a link: edit the page (on github.com: open the file, pencil,
+change the link, Commit). GitHub Pages serves the new version within a
+minute or two.
 
 ## Counting scans
 
-GitHub Pages keeps no statistics, so `flyer/index.html` counts each scan
-itself on GoatCounter: https://debt.goatcounter.com (account `debt`), page
-`/flyer`, scans per day. The page sends a beacon (as GoatCounter's own
-count.js does: no cookie, nothing personal) and redirects at once; the
-redirect never waits for the count, and still happens if an ad blocker stops
-it (those scans are then not counted). Flyers and T-shirts carry the same
-code, so they are counted together. A new medium copies the script with its
-own path (`p`).
+GitHub Pages keeps no statistics, so `flyer/index.html` counts itself on
+GoatCounter: https://debt.goatcounter.com (account `debt`). Each scan is the
+page `/flyer` (scans per day); each button pressed is an event,
+`flyer-steam` or `flyer-discord`. The page sends beacons (as GoatCounter's
+own count.js does: no cookie, nothing personal); a count that fails (ad
+blocker) never stops anything, it is only lost. Flyers and T-shirts carry
+the same code, so they are counted together. A new medium copies the script
+with its own path (`p`).
 
 Counting at the destination as well:
 

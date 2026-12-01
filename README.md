@@ -8,6 +8,7 @@ never the destination itself, so the links can change without reprinting
 | --- | --- | --- |
 | https://debt-game.fr/flyer | A6 flyer and T-shirts (`brand/sources/generator/flyers.py`, `tshirts.py`) | `flyer/index.html`: the logo and two buttons, Steam and Discord |
 | https://debt-game.fr/ | nothing yet | `index.html`: redirects to the Discord (edit the `href` of `<a id="go">`) |
+| https://debt-game.fr/bug/ | the game's "Signaler un bug" button (pause menu, `PauseMenu.BUG_REPORT_URL`) | `bug/index.html`: what a bug report holds and the Discord, or straight to the form once `FORM` is set |
 
 The old addresses (`https://debt-game.github.io/...`) still work: GitHub
 redirects them to the same path on debt-game.fr.
@@ -59,6 +60,23 @@ the base64 in the pages) when the logo changes.
 To change a link: edit the page (on github.com: open the file, pencil,
 change the link, Commit). GitHub Pages serves the new version within a
 minute or two.
+
+## The bug report page
+
+`bug/index.html` is where the game's "Signaler un bug" button leads (the pause
+menu, since 2026-12-01): exported betas hold that address, so it never changes;
+the form behind it can. In French, like the game.
+
+- **No form yet** (`var FORM = '';` at the top of the page): the page shows the
+  six things a good report holds, the Discord button and where the game keeps
+  its files (`%APPDATA%\Godot\app_userdata\Debt`, `logs\godot.log`).
+- **A form** (Google Forms, Tally...): put its address in `var FORM = '...'`.
+  The page then sends the player straight to it (`location.replace`, so Back
+  returns to the game rather than here).
+
+The logo, font and Discord mark are the flyer's, inlined the same way. The
+visit counts on GoatCounter as `/bug`, the Discord button as the event
+`bug-discord`.
 
 ## Counting scans
 

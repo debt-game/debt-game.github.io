@@ -9,6 +9,7 @@ never the destination itself, so the links can change without reprinting
 | https://debt-game.fr/flyer | A6 flyer and T-shirts (`brand/sources/generator/flyers.py`, `tshirts.py`) | `flyer/index.html`: the logo and two buttons, Steam and Discord |
 | https://debt-game.fr/ | nothing yet | `index.html`: redirects to the Discord (edit the `href` of `<a id="go">`) |
 | https://debt-game.fr/bug/ | the game's "Signaler un bug" button (pause menu, `PauseMenu.BUG_REPORT_URL`) | `bug/index.html`: what a bug report holds and the Discord, or straight to the form once `FORM` is set |
+| https://debt-game.fr/mentions-legales/ | nothing: linked at the foot of `/flyer` and `/bug` | `mentions-legales/index.html`: the legal notice (French law, LCEN) |
 
 The old addresses (`https://debt-game.github.io/...`) still work: GitHub
 redirects them to the same path on debt-game.fr.
@@ -110,3 +111,14 @@ each one is counted apart.
 The source of these pages lives in the game's repository under
 `brand/web/debt-game.github.io/`; the live copy is the `debt-game.github.io`
 repository of the `debt-game` organisation.
+
+## The legal notice
+
+Since 2026-12-03 the site belongs to a business (Quentin Jessin EI, trade
+name Deepshift Studio, SIREN 133 645 556), so French law asks for a legal
+notice on it: publisher (name followed by « EI », address, phone, e-mail,
+SIREN), publication director and host. `mentions-legales/index.html` holds
+it, in French as the law asks, with the bug page's logo and font inlined;
+every page people see links to it at its foot (the small "Mentions légales"
+link). Change it when the address, phone or e-mail change, or when the
+business becomes a company.
